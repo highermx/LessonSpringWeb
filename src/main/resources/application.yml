@@ -1,0 +1,55 @@
+# Основные настройки Spring
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/library_db?currentSchema=users
+    username: postgres
+    password: secure_password_123
+    initialization-mode: always  # Инициализация схемы при старте
+    hikari:
+      connection-timeout: 30000
+      maximum-pool-size: 10
+
+  jdbc:
+    template:
+      fetch-size: 100
+      max-rows: 1000
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+
+  main:
+    banner-mode: "off"  # Отключение баннера Spring
+
+# Кастомные настройки приложения
+app:
+  pagination:
+    default-page-size: 20
+  cache:
+    user-ttl: 30m  # 30 минут
+  validation:
+    email-regex: ^[A-Za-z0-9+_.-]+@(.+)$
+
+# Настройки логирования
+logging:
+  level:
+    org.springframework.jdbc.core.JdbcTemplate: DEBUG
+    org.springframework.transaction: INFO
+  file:
+    name: logs/app.log
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Веб-настройки (для embedded Tomcat)
+server:
+  port: 8080
+  servlet:
+    context-path: /library
+  error:
+    include-stacktrace: never
